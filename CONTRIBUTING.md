@@ -24,7 +24,7 @@ pnpm test
 packages/core     @razorpay-js/core   framework-agnostic loader, checkout helpers, types
 packages/react    @razorpay-js/react  React hook (re-exports everything from core)
 tooling/          shared tsconfig and ESLint config (private)
-examples/         example apps (coming in Phase 2)
+examples/         example apps; examples/server is the shared order + verify API
 .changeset/       pending release notes
 ```
 

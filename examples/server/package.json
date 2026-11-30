@@ -1,0 +1,25 @@
+{
+  "name": "@razorpay-js/example-server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared order and payment-verification API used by the razorpay-js example apps.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.ts",
+    "start": "node --env-file-if-exists=.env src/index.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@razorpay-js/tsconfig": "workspace:*"
+  },
+  "dependencies": {
+    "@hono/node-server": "^2.1.11",
+    "hono": "^4.13.23",
+    "razorpay": "^2.9.8"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}
