@@ -44,9 +44,22 @@ examples/         example apps (coming in Phase 2)
 | `pnpm size`                             | Checks bundle size budgets                       |
 | `pnpm --filter @razorpay-js/react test` | Runs one package's script                        |
 
+## Working on an issue
+
+We don't assign issues. Anyone can work on any open issue, and we review pull requests in the order
+they arrive.
+
+- Comment on the issue to say you're working on it, so others can avoid duplicate work.
+- Open a pull request early. A draft PR is fine and shows that the work is moving.
+- If you stop, leave a comment so someone else can pick it up.
+- If an issue already has an active PR, help review or test it instead of opening a competing one.
+
+Issues labelled `good first issue` are a good place to start.
+
 ## Making a change
 
-1. Open or pick an issue. For anything bigger than a bug fix, agree on the approach in the issue first.
+1. Open or pick an issue (see [Working on an issue](#working-on-an-issue)). For anything bigger than
+   a bug fix, agree on the approach in the issue first.
 2. Branch from `develop` (the default branch). PRs target `develop`; `main` only receives releases.
 3. Write tests alongside the change. Tests live in each package's `test/` folder. Use the fake
    `window.Razorpay` in `packages/core/test/helpers.ts`. Tests must never load the real `checkout.js`.
