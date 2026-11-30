@@ -31,5 +31,10 @@ export default defineConfig(
     files: ['**/*.test.{ts,tsx}', '**/test/**'],
     rules: { '@typescript-eslint/no-explicit-any': 'off' },
   },
+  {
+    // Example apps are demos, and logging is part of what they show.
+    files: ['examples/**'],
+    rules: { 'no-console': 'off' },
+  },
   prettier,
 );
