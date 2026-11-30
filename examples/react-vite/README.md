@@ -14,7 +14,9 @@ A minimal single-page app that takes a Razorpay payment in **test mode** with
    - `PaymentFailedError` (the payment failed): shows the failure reason.
    - Anything else (server unreachable, signature mismatch, `checkout.js` could not load): a generic message.
 
-The code is in [`src/App.jsx`](src/App.jsx) (the flow) and [`src/api.js`](src/api.js) (server calls).
+The code is in [`src/App.tsx`](src/App.tsx) (the flow) and [`src/api.ts`](src/api.ts) (typed server calls).
+It is written in TypeScript, so `openCheckout({...})` and the error classes are fully typed.
+If `checkout.js` fails to load, the app shows the error with a **Try again** button.
 
 ## Run it
 

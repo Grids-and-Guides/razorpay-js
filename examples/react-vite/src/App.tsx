@@ -1,16 +1,20 @@
 import { CheckoutDismissedError, PaymentFailedError, useRazorpay } from '@razorpay-js/react';
 import { useState } from 'react';
-import { createOrder, verifyPayment } from './api.js';
+import { createOrder, verifyPayment, type VerifyResult } from './api';
 
 const AMOUNT_PAISE = 49900; // ₹499.00
 
-// idle → working → success | cancelled | failed | error
-const IDLE = { kind: 'idle' };
+type Result =
+  | { kind: 'idle' }
+  | { kind: 'working'; step: string }
+  | { kind: 'success'; verified: VerifyResult }
+  | { kind: 'cancelled' }
+  | { kind: 'failed'; reason: string }
+  | { kind: 'error'; message: string };
 
 export default function App() {
-  const { isReady, status, error: loadError, openCheckout } = useRazorpay();
-  const [result, setResult] = useState(IDLE);
-  const working = result.kind === 'working';
+  const { isReady, status, error: loadError, load, openCheckout } = useRazorpay();
+  const [result, setResult] = useState<Result>({ kind: 'idle' });
 
   async function pay() {
     setResult({ kind: 'working', step: 'Creating order…' });
@@ -51,15 +55,17 @@ export default function App() {
 
       <p className="amount">₹{(AMOUNT_PAISE / 100).toFixed(2)}</p>
 
-      <button onClick={pay} disabled={!isReady || working}>
-        {working ? result.step : 'Pay now'}
+      <button onClick={() => void pay()} disabled={!isReady || result.kind === 'working'}>
+        {result.kind === 'working' ? result.step : 'Pay now'}
       </button>
 
       {status === 'loading' && <p className="muted">Loading Razorpay Checkout…</p>}
       {status === 'error' && (
-        <p role="alert" className="error">
-          Could not load Razorpay Checkout: {loadError?.message}
-        </p>
+        <div role="alert" className="box error">
+          <p>Could not load Razorpay Checkout: {loadError?.message}</p>
+          {/* load() also retries after an error; the hook already records the failure. */}
+          <button onClick={() => void load().catch(() => undefined)}>Try again</button>
+        </div>
       )}
 
       {result.kind === 'success' && (
