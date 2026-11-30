@@ -34,8 +34,8 @@
     "@commitlint/config-conventional": "^21.2.4",
     "@razorpay-js/eslint-config": "workspace:*",
     "@size-limit/preset-small-lib": "^14.3.0",
-    "@types/node": "^24.19.2",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.0.1",
     "husky": "^9.1.7",
     "jsdom": "^31.0.1",
@@ -46,7 +46,7 @@
     "tsdown": "^0.23.7",
     "turbo": "^2.11.13",
     "typescript": "~6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
