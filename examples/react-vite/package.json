@@ -1,0 +1,21 @@
+﻿{
+  "name": "@razorpay-js/example-react-vite",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Minimal React + Vite app that takes a Razorpay test payment with @razorpay-js/react.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@razorpay-js/react": "workspace:*",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.0",
+    "vite": "^8.3.8"
+  }
+}
