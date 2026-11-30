@@ -9,14 +9,30 @@ Thanks for helping! This guide covers everything from setup to release.
 
 ## Setup
 
-```bash
-git clone https://github.com/Grids-and-Guides/razorpay-js.git
-cd razorpay-js
-corepack enable
-pnpm install      # also installs the git hooks
-pnpm build
-pnpm test
-```
+1. **Fork** the repository: click **Fork** on
+   [Grids-and-Guides/razorpay-js](https://github.com/Grids-and-Guides/razorpay-js).
+2. **Clone your fork** and add the original repository as `upstream`:
+
+   ```bash
+   git clone https://github.com/<your-username>/razorpay-js.git
+   cd razorpay-js
+   git remote add upstream https://github.com/Grids-and-Guides/razorpay-js.git
+   ```
+
+   With the [GitHub CLI](https://cli.github.com), `gh repo fork Grids-and-Guides/razorpay-js --clone`
+   does both steps and sets up `upstream` for you.
+
+3. **Install and check** that everything works:
+
+   ```bash
+   corepack enable
+   pnpm install      # also installs the git hooks
+   pnpm build
+   pnpm test
+   ```
+
+Maintainers with write access can clone `Grids-and-Guides/razorpay-js` directly and push branches
+to it instead of using a fork. Everything else below is the same.
 
 ## Repository layout
 
@@ -58,10 +74,20 @@ Issues labelled `good first issue` are a good place to start.
 
 ## Making a change
 
-1. Open or pick an issue (see [Working on an issue](#working-on-an-issue)). For anything bigger than
-   a bug fix, agree on the approach in the issue first.
-2. Branch from `develop` (the default branch). PRs target `develop`; `main` only receives releases.
-3. Write tests alongside the change. Tests live in each package's `test/` folder. Use the fake
+1. **Pick an issue** (see [Working on an issue](#working-on-an-issue)). For anything bigger than a
+   bug fix, agree on the approach in the issue first.
+2. **Create a branch from the latest `develop`** (the default branch). PRs target `develop`; `main`
+   only receives releases.
+
+   ```bash
+   git fetch upstream
+   git switch -c fix/retry-script-load upstream/develop
+   ```
+
+   Name branches `<type>/<short-description>`, using the same types as commits, for example
+   `feat/vue-adapter` or `docs/react-vite-example`.
+
+3. **Write tests** alongside the change. Tests live in each package's `test/` folder. Use the fake
    `window.Razorpay` in `packages/core/test/helpers.ts`. Tests must never load the real `checkout.js`.
 4. **Add a changeset** if you changed a published package:
    ```bash
@@ -69,10 +95,28 @@ Issues labelled `good first issue` are a good place to start.
    ```
    Pick the packages and bump type (`patch` = fix, `minor` = new feature, `major` = breaking),
    then write one or two sentences for the changelog, aimed at users.
-5. Commit using [Conventional Commits](https://www.conventionalcommits.org/), e.g.
+5. **Commit** using [Conventional Commits](https://www.conventionalcommits.org/), e.g.
    `fix(react): keep status after remount`. A commit hook checks this.
-6. Open a PR. CI must pass, and a maintainer reviews it. We squash-merge, so the PR title must also
-   be a conventional commit.
+6. **Push to your fork** and open a PR:
+
+   ```bash
+   git push -u origin fix/retry-script-load
+   ```
+
+   On GitHub, open the PR against `Grids-and-Guides/razorpay-js` with **`develop`** as the base
+   branch. Keep **Allow edits by maintainers** ticked so we can push small fixes. Write
+   `Closes #123` in the description to link the issue.
+
+7. **CI and review.** CI must pass, and a maintainer reviews the PR. On your first PR, a maintainer
+   has to approve the CI run before it starts (a GitHub safety rule for forks). We squash-merge, so
+   the PR title must also be a conventional commit.
+8. **Stay up to date.** If `develop` moves on or there's a conflict, rebase and force-push:
+
+   ```bash
+   git fetch upstream
+   git rebase upstream/develop
+   git push --force-with-lease
+   ```
 
 The pre-commit hook runs ESLint and Prettier on staged files.
 
