@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
-    "hono": "^4.13.23",
+    "hono": "^4.13.26",
     "razorpay": "^2.9.8"
   },
   "engines": {
