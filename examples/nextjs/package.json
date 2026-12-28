@@ -1,0 +1,25 @@
+{
+  "name": "@razorpay-js/example-nextjs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Next.js App Router example that takes a Razorpay test payment with @razorpay-js/react and route handlers.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@razorpay-js/react": "workspace:*",
+    "next": "^16.5.3",
+    "razorpay": "^2.9.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@razorpay-js/tsconfig": "workspace:*",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0"
+  }
+}
